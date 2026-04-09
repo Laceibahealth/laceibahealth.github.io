@@ -1,4 +1,22 @@
 
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1252725383700390');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1252725383700390&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OrthoFlex Pro | Apoyo para la movilidad y el confort</title>
@@ -1016,7 +1034,7 @@
             </div>
             <div class="savings-tag">¡Ahorras $70.00!</div>
         </div>
-        <button class="cta-btn" onclick="handleOrder()">🛒 Ordenar con Envío Gratis</button>
+        <button class="cta-btn" onclick="handleOrder('hero_cta')" data-utm-content="hero_cta">🛒 Ordenar con Envío Gratis</button>
     </section>
 
     <!-- SECCIÓN DE CONFIANZA Y FOMO -->
@@ -1086,7 +1104,7 @@
                 <div style="position: absolute; top: -50%; right: -50%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(197, 160, 89, 0.1) 0%, transparent 70%); border-radius: 50%; pointer-events: none;"></div>
                 <h3 style="font-size: 24px; margin-bottom: 15px; position: relative; z-index: 1; color: #ffffff !important;">¿Todo listo para probar OrthoFlex Pro?</h3>
                 <p style="font-size: 16px; margin-bottom: 25px; position: relative; z-index: 1; color: #ffffff !important;">Envío gratis a Puerto Rico · Garantía 30 días · Sin riesgo</p>
-                <button class="cta-btn" onclick="handleOrder()" style="position: relative; z-index: 1;">🛒 Ordenar ahora — $129.99</div></button>
+                <button class="cta-btn" onclick="handleOrder('price_cta')" data-utm-content="price_cta" style="position: relative; z-index: 1;">🛒 Ordenar ahora — $129.99</button>
             </div>
         </div>
     </div>
@@ -1405,7 +1423,7 @@
         <div class="sticky-price">
             OrthoFlex Pro <span class="accent">$129.99</span>
         </div>
-        <button class="cta-btn" style="padding: 10px 30px; font-size: 16px;" onclick="handleOrder()">Comprar Ahora</button>
+        <button class="cta-btn" style="padding: 10px 30px; font-size: 16px;" onclick="handleOrder('final_cta')" data-utm-content="final_cta">Comprar Ahora</button>
     </div>
 
     <script>
@@ -1484,8 +1502,19 @@
             }
         }
 
-function handleOrder() {
-    window.location.href = 'https://la-ceiba-health.myshopify.com/products/orthoflex-pro?variant=56871825375392';
+function handleOrder(utmContent) {
+    // Si se llama desde un event listener, el primer arg es el Event — leer data-utm-content del botón
+    if (utmContent && typeof utmContent === 'object') {
+        var target = utmContent.currentTarget || utmContent.target;
+        utmContent = (target && target.getAttribute('data-utm-content')) || 'generic_cta';
+    }
+    var utm = (typeof utmContent === 'string' && utmContent) ? utmContent : 'generic_cta';
+    // Disparar eventos del pixel
+    if (typeof fbq !== 'undefined') {
+        fbq('track', 'InitiateCheckout');
+        fbq('trackCustom', 'product_cta_click', { button: utm });
+    }
+    window.location.href = 'https://la-ceiba-health.myshopify.com/products/orthoflex-pro?variant=56871825375392&utm_source=funnel&utm_medium=button&utm_campaign=orthoflex&utm_content=' + utm;
 }
 
         // Inicializar cuando el DOM esté listo
@@ -1497,13 +1526,17 @@ function handleOrder() {
 
         function initializeHandlers() {
             // Agregar event listeners a todos los botones de orden
-            const orderButtons = document.querySelectorAll('button[onclick*="handleOrder"]');
+            const orderButtons = document.querySelectorAll('button[data-utm-content]');
             orderButtons.forEach(btn => {
                 btn.removeAttribute('onclick');
-                btn.addEventListener('click', handleOrder);
+                btn.addEventListener('click', function(e) {
+                    var utm = btn.getAttribute('data-utm-content') || 'generic_cta';
+                    handleOrder(utm);
+                });
                 btn.addEventListener('touchend', function(e) {
                     e.preventDefault();
-                    handleOrder();
+                    var utm = btn.getAttribute('data-utm-content') || 'generic_cta';
+                    handleOrder(utm);
                 });
             });
 

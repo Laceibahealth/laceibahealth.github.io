@@ -5,6 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>La Ceiba Health | Bienestar Familiar</title>
     <!-- Enlace de estilo eliminado -->
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1252725383700390');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1252725383700390&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
     <style>
         :root {
             --primary-color: #1a365d;
@@ -134,6 +152,42 @@
             line-height: 1.4;
             text-align: center;
         }
+        /* CTAs inline distribuidos en el advertorial */
+        .cta-inline {
+            display: block;
+            background: var(--accent-color);
+            color: white !important;
+            padding: 18px 30px;
+            border-radius: 50px;
+            text-decoration: none !important;
+            font-weight: bold;
+            font-size: 17px;
+            text-align: center;
+            margin: 28px auto;
+            max-width: 480px;
+            transition: opacity 0.3s, transform 0.2s;
+            box-shadow: 0 4px 20px rgba(197,160,89,0.35);
+        }
+        .cta-inline:hover {
+            opacity: 0.92;
+            transform: translateY(-2px);
+        }
+        .urgency-note {
+            font-size: 13px;
+            color: #718096;
+            text-align: center;
+            margin-top: -14px;
+            margin-bottom: 36px;
+            font-style: italic;
+            line-height: 1.5;
+        }
+        @media (max-width: 600px) {
+            .cta-inline {
+                font-size: 16px;
+                padding: 16px 22px;
+                max-width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
@@ -148,7 +202,15 @@
 
         <!-- 1. PRIMER IMPACTO -->
         <img src="foto-1-cocina.png" alt="Trabajó toda su vida... sin quejarse" class="hero-img">
-        <p style="font-weight: bold; font-size: 1.2em; text-align: center; color: var(--primary-color); margin-top: -20px; margin-bottom: 40px;">Trabajó toda su vida… y nunca pidió nada.</p>
+        <p style="font-weight: bold; font-size: 1.2em; text-align: center; color: var(--primary-color); margin-top: -20px; margin-bottom: 30px;">Trabajó toda su vida… y nunca pidió nada.</p>
+
+        <!-- CTA #1 — TOP -->
+        <a href="producto.html?utm_source=advertorial&utm_medium=button&utm_campaign=orthoflex&utm_content=top_cta"
+           class="cta-inline"
+           onclick="if(typeof fbq!=='undefined') fbq('trackCustom','advertorial_cta_top_click');">
+            Descubrir cómo puede ayudarle desde casa →
+        </a>
+        <p class="urgency-note">Apoyar el bienestar diario a tiempo puede marcar diferencia.</p>
 
         <!-- 2. SEGUNDO GOLPE -->
         <img src="foto-2-clinica.jpeg" alt="Ese silencio... fue lo que más dolió" class="hero-img">
@@ -171,9 +233,17 @@
         <p>Ese momento me golpeó. No era solo una rodilla. Era verla dejar de hacer cosas que siempre hizo sola.</p>
         <p>Salimos de allí con recomendaciones generales… pero con una realidad clara: había que hacer algo para ayudarla desde casa.</p>
 
+        <!-- CTA #2 — MID -->
+        <a href="producto.html?utm_source=advertorial&utm_medium=button&utm_campaign=orthoflex&utm_content=mid_cta"
+           class="cta-inline"
+           onclick="if(typeof fbq!=='undefined') fbq('trackCustom','advertorial_cta_mid_click');">
+            Ver la solución que encontramos →
+        </a>
+        <p class="urgency-note">Cada día que pasa, moverse con incomodidad sigue afectando su rutina.</p>
+
         <h2>Lo que descubrí después de esa visita</h2>
-        <p>Empecé a investigar opciones que no fueran invasivas ni complicadas. Fue ahí donde entendí algo importante: hoy existen tecnologías inspiradas en centros de bienestar que pueden utilizarse de forma simple en el hogar.</p>
-        <p>No se trata de soluciones mágicas, sino de herramientas diseñadas para apoyar el confort y la movilidad diaria.</p>
+        <p>Empecé a investigar opciones que no fueran invasivas ni complicadas. Fue ahí donde entendí algo importante: hoy existen tecnologías diseñadas para apoyar la movilidad y el confort articular que pueden usarse de forma simple en el hogar.</p>
+        <p>No se trata de soluciones mágicas, sino de herramientas que combinan calor, luz y movimiento para ayudar a mejorar el bienestar del día a día. Y lo más importante: que cualquier persona pueda usarlas sola, sin ayuda.</p>
 
         <!-- 6. TRANSICIÓN (OrthoFlex) -->
         <div class="tech-grid">
@@ -193,32 +263,45 @@
 
         <p>Después de comparar varias opciones, encontré un sistema que integraba estas características de forma práctica: <strong>OrthoFlex Pro</strong>.</p>
         <p>Lo que más me convenció no fue solo la tecnología, sino la simplicidad. Mi mamá puede usarlo sola, mientras descansa o ve televisión… sin depender de nadie.</p>
-        <p>Y eso… vale más que cualquier otra cosa.
-        <p>Por eso decidí buscar algo que realmente pudiera ayudarla en su día a día.</p></p>
+        <p>Y eso… vale más que cualquier otra cosa.</p>
+        <p>Por eso decidí buscar algo que realmente pudiera ayudarla en su día a día.</p>
 
+        <!-- CTA #3 — SOLUTION -->
+        <a href="producto.html?utm_source=advertorial&utm_medium=button&utm_campaign=orthoflex&utm_content=solution_cta"
+           class="cta-inline"
+           onclick="if(typeof fbq!=='undefined') fbq('trackCustom','advertorial_cta_solution_click');">
+            Conocer OrthoFlex Pro →
+        </a>
+        <p class="urgency-note">Esperar demasiado rara vez mejora la movilidad por sí sola.</p>
+
+        <!-- CTA #4 — FINAL -->
         <div class="cta-section">
             <h2>¿Alguien en casa merece mayor bienestar?</h2>
-            <p>Descubre el sistema OrthoFlex Pro y cómo está transformando el día a día de miles de familias en Puerto Rico.</p>
-            <a href="producto.html" class="btn">Ver cómo funciona OrthoFlex Pro →</a>
+            <p>Descubre el sistema OrthoFlex Pro y cómo está apoyando la movilidad diaria de miles de familias en Puerto Rico.</p>
+            <a href="producto.html?utm_source=advertorial&utm_medium=button&utm_campaign=orthoflex&utm_content=final_cta"
+               class="btn"
+               onclick="if(typeof fbq!=='undefined') fbq('trackCustom','advertorial_cta_final_click');">
+                Ver cómo apoyar su movilidad diaria →
+            </a>
             <p style="font-size: 12px; margin-top: 20px; opacity: 0.8;">Envío Gratis a Puerto Rico • Garantía de 30 Días</p>
         </div>
 
-        <p style=”font-size: 13px; color: #718096; text-align: center; margin-top: 24px; line-height: 1.6;”>
+        <p style="font-size: 13px; color: #718096; text-align: center; margin-top: 24px; line-height: 1.6;">
             Este producto no sustituye evaluación médica profesional. Consulte a su médico si tiene alguna condición.
         </p>
 
-        <div class=”disclaimer”>
+        <div class="disclaimer">
             “This product does not replace medical evaluation or treatment. Consult a healthcare professional if you have a specific condition.”
         </div>
     </div>
 
     <footer>
         &copy; 2026 La Ceiba Health. Todos los derechos reservados. Este producto no sustituye el consejo médico profesional.
-        <nav style=”margin-top: 16px; display: flex; justify-content: center; flex-wrap: wrap; gap: 20px;”>
-            <a href=”#refund-policy” style=”color: #718096; text-decoration: none; font-size: 12px;”>Política de Devolución</a>
-            <a href=”#shipping-policy” style=”color: #718096; text-decoration: none; font-size: 12px;”>Política de Envío</a>
-            <a href=”#privacy-policy” style=”color: #718096; text-decoration: none; font-size: 12px;”>Política de Privacidad</a>
-            <a href=”#terms” style=”color: #718096; text-decoration: none; font-size: 12px;”>Términos y Condiciones</a>
+        <nav style="margin-top: 16px; display: flex; justify-content: center; flex-wrap: wrap; gap: 20px;">
+            <a href="#refund-policy" style="color: #718096; text-decoration: none; font-size: 12px;">Política de Devolución</a>
+            <a href="#shipping-policy" style="color: #718096; text-decoration: none; font-size: 12px;">Política de Envío</a>
+            <a href="#privacy-policy" style="color: #718096; text-decoration: none; font-size: 12px;">Política de Privacidad</a>
+            <a href="#terms" style="color: #718096; text-decoration: none; font-size: 12px;">Términos y Condiciones</a>
         </nav>
     </footer>
 </body>
