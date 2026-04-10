@@ -1035,7 +1035,9 @@
             <div class="savings-tag">¡Ahorras $50!</div>
         </div>
         <p style="margin-top:10px; font-size:14px; color:#555;">Menos de lo que cuesta una visita… y lo usas todos los días.</p>
-        <button class="cta-btn" onclick="handleOrder('hero_cta')" data-utm-content="hero_cta">🛒 Ordenar con Envío Gratis</button>
+        <a href="https://la-ceiba-health.myshopify.com/products/orthoflex-pro?variant=56871825375392&utm_source=funnel&utm_medium=button&utm_campaign=orthoflex&utm_content=hero_cta" style="text-decoration:none;">
+        <button class="cta-btn" onclick="event.preventDefault(); handleOrder('hero_cta');" data-utm-content="hero_cta">🛒 Ordenar con Envío Gratis</button>
+        </a>
     </section>
 
     <!-- SECCIÓN DE CONFIANZA Y FOMO -->
@@ -1117,7 +1119,9 @@
                 <div style="position: absolute; top: -50%; right: -50%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(197, 160, 89, 0.1) 0%, transparent 70%); border-radius: 50%; pointer-events: none;"></div>
                 <h3 style="font-size: 24px; margin-bottom: 15px; position: relative; z-index: 1; color: #ffffff !important;">¿Todo listo para probar OrthoFlex Pro?</h3>
                 <p style="font-size: 16px; margin-bottom: 25px; position: relative; z-index: 1; color: #ffffff !important;">Envío gratis a Puerto Rico · Garantía 30 días · Sin riesgo</p>
-                <button class="cta-btn" onclick="handleOrder('price_cta')" data-utm-content="price_cta" style="position: relative; z-index: 1;">🛒 Ordenar ahora — $99.99</button>
+                <a href="https://la-ceiba-health.myshopify.com/products/orthoflex-pro?variant=56871825375392&utm_source=funnel&utm_medium=button&utm_campaign=orthoflex&utm_content=price_cta" style="text-decoration:none;">
+                <button class="cta-btn" onclick="event.preventDefault(); handleOrder('price_cta');" data-utm-content="price_cta" style="position: relative; z-index: 1;">🛒 Ordenar ahora — $99.99</button>
+                </a>
             </div>
         </div>
     </div>
@@ -1436,7 +1440,9 @@
         <div class="sticky-price">
             OrthoFlex Pro <span class="accent">$99.99</span>
         </div>
-        <button class="cta-btn" style="padding: 10px 30px; font-size: 16px;" onclick="handleOrder('final_cta')" data-utm-content="final_cta">Comprar Ahora</button>
+        <a href="https://la-ceiba-health.myshopify.com/products/orthoflex-pro?variant=56871825375392&utm_source=funnel&utm_medium=button&utm_campaign=orthoflex&utm_content=final_cta" style="text-decoration:none;">
+        <button class="cta-btn" style="padding: 10px 30px; font-size: 16px;" onclick="event.preventDefault(); handleOrder('final_cta');" data-utm-content="final_cta">Comprar Ahora</button>
+        </a>
     </div>
 
     <script>
@@ -1522,12 +1528,22 @@ function handleOrder(utmContent) {
         utmContent = (target && target.getAttribute('data-utm-content')) || 'generic_cta';
     }
     var utm = (typeof utmContent === 'string' && utmContent) ? utmContent : 'generic_cta';
+
+    // URLs absolutas hardcodeadas — sin concatenación, sin rutas relativas
+    var SHOPIFY_URLS = {
+        'hero_cta':  'https://la-ceiba-health.myshopify.com/products/orthoflex-pro?variant=56871825375392&utm_source=funnel&utm_medium=button&utm_campaign=orthoflex&utm_content=hero_cta',
+        'price_cta': 'https://la-ceiba-health.myshopify.com/products/orthoflex-pro?variant=56871825375392&utm_source=funnel&utm_medium=button&utm_campaign=orthoflex&utm_content=price_cta',
+        'final_cta': 'https://la-ceiba-health.myshopify.com/products/orthoflex-pro?variant=56871825375392&utm_source=funnel&utm_medium=button&utm_campaign=orthoflex&utm_content=final_cta'
+    };
+    var destination = SHOPIFY_URLS[utm] || 'https://la-ceiba-health.myshopify.com/products/orthoflex-pro?variant=56871825375392&utm_source=funnel&utm_medium=button&utm_campaign=orthoflex&utm_content=generic_cta';
+
     // Disparar eventos del pixel
     if (typeof fbq !== 'undefined') {
         fbq('track', 'InitiateCheckout');
         fbq('trackCustom', 'product_cta_click', { button: utm });
     }
-    window.location.href = 'https://la-ceiba-health.myshopify.com/products/orthoflex-pro?variant=56871825375392&utm_source=funnel&utm_medium=button&utm_campaign=orthoflex&utm_content=' + utm;
+
+    window.location.href = destination;
 }
 
         // Inicializar cuando el DOM esté listo
